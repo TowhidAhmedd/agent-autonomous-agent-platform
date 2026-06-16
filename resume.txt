@@ -1,0 +1,10 @@
+
+
+Autonomous Agent Platform | Python, LangGraph, FastAPI, Pinecone, PostgreSQL, Streamlit
+
+Architected a multi-agent orchestration system using LangGraph state machines with Planner → Executor → Reviewer → Synthesizer pipeline, supporting dynamic re-planning loops and tool-augmented reasoning
+Built a production RAG pipeline (PDF/TXT/DOCX ingestion → chunking → OpenAI embeddings → Pinecone vector search) with per-user namespacing and semantic retrieval integrated into agent context
+Engineered a secure REST API with JWT auth, rate limiting, async SQLAlchemy ORM, and 7 sandboxed agent tools (web search, Python execution, PDF parsing, SQL query); 113 tests across unit and integration layers
+Deployed full-stack platform via Docker Compose with Nginx reverse proxy, Streamlit dashboard (chat, knowledge base, analytics), LangSmith observability, and Groq/OpenAI provider switching
+
+

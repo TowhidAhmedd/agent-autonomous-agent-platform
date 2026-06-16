@@ -1,0 +1,32 @@
+FROM python:3.12-slim
+
+LABEL description="Streamlit frontend for the Autonomous Agent Platform"
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+# Only install what the frontend needs
+RUN pip install --no-cache-dir \
+    streamlit==1.43.2 \
+    plotly==6.0.1 \
+    pandas==2.2.3 \
+    requests==2.32.3
+
+COPY frontend/streamlit_app.py ./streamlit_app.py
+
+RUN useradd -m -u 1000 appuser && chown -R appuser:appuser /app
+USER appuser
+
+EXPOSE 8501
+
+HEALTHCHECK --interval=30s --timeout=10s --start-period=20s --retries=3 \
+    CMD curl -f http://localhost:8501/_stcore/health || exit 1
+
+CMD ["streamlit", "run", "streamlit_app.py", \
+     "--server.port=8501", \
+     "--server.address=0.0.0.0", \
+     "--server.headless=true", \
+     "--browser.gatherUsageStats=false"]
